@@ -7,7 +7,7 @@
 <title>Nora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -15,81 +15,95 @@
     margin: 0; padding: 0; height: 100%;
     background: #000; overflow: hidden;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     min-height: 100dvh;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    gap: clamp(6px, 2.2vh, 26px);
+    display: flex; align-items: center; justify-content: center;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   }
   .stage {
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    gap: clamp(4px, 1.6vh, 18px);
     width: 100%;
+    height: 100%;
   }
   video {
     display: block;
+    width: min(100vw, calc(72dvh * 9 / 16));
     height: auto;
-    width: min(100vw, calc(78dvh * 9 / 16));
-    max-height: 78dvh;
+    max-height: 72dvh;
     background: #000;
     outline: none;
   }
+
+  /* ---------- the name ---------- */
+  .namewrap {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: clamp(2px, 1.4vh, 16px);
+    padding: 0 clamp(18px, 7vw, 40px);
+  }
+  .namewrap::before {           /* soft halo so the letters sit in light */
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: min(78vw, 460px); height: 170%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(255, 206, 190, 0.16), rgba(180, 40, 70, 0.08) 55%, rgba(0,0,0,0) 78%);
+    filter: blur(6px);
+    pointer-events: none;
+  }
   .name {
-    font-family: 'Great Vibes', 'Segoe Script', cursive;
-    font-size: clamp(46px, 17vw, 132px);
-    line-height: 1.15;
-    padding: 0 0.22em 0.12em;
+    position: relative;
     margin: 0;
-    font-weight: 400;
-    background: linear-gradient(100deg,
-      #6d1b2c 0%, #e8b9a2 14%, #fff8ec 28%, #f2b8c6 42%,
-      #fff3d6 56%, #d8a0ac 70%, #8a2338 84%, #f4d9bb 100%);
-    background-size: 240% 100%;
+    font-family: 'Cormorant Garamond', 'Didot', 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(58px, 21vw, 150px);
+    line-height: 1;
+    letter-spacing: 0.012em;
+    padding: 0.1em 0.14em 0.16em;
+    background-image: linear-gradient(104deg,
+      #8d2a3e 0%, #d8a291 12%, #fff7ec 24%, #f0b7c4 36%,
+      #fff2d4 48%, #e7b0b8 60%, #b8405a 74%, #f6dfc2 88%, #fffaf2 100%);
+    background-size: 260% 100%;
+    background-position: 12% 50%;
     -webkit-background-clip: text; background-clip: text;
     color: transparent; -webkit-text-fill-color: transparent;
     filter:
-      drop-shadow(0 0 6px rgba(255, 226, 210, 0.55))
-      drop-shadow(0 0 18px rgba(232, 150, 170, 0.45))
-      drop-shadow(0 0 42px rgba(150, 30, 60, 0.5));
-    animation: shimmer 7s linear infinite;
+      drop-shadow(0 0 3px rgba(255, 244, 232, 0.75))
+      drop-shadow(0 0 12px rgba(255, 206, 190, 0.5))
+      drop-shadow(0 0 34px rgba(196, 62, 92, 0.42));
+    animation: shimmer 9s ease-in-out infinite alternate;
   }
   @keyframes shimmer {
-    from { background-position: 0% 50%; }
-    to   { background-position: 240% 50%; }
+    0%   { background-position: 8% 50%; }
+    55%  { background-position: 62% 50%; }
+    100% { background-position: 96% 50%; }
   }
-  .name::after {
-    content: "";
-    position: absolute;
-  }
+
+  /* ---------- sound control ---------- */
   .sound {
     position: fixed;
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
-    width: 46px; height: 46px; border-radius: 50%;
-    border: 1px solid rgba(246, 227, 197, 0.45);
-    background: rgba(20, 8, 12, 0.55);
-    color: #f6e3c5;
-    font-size: 19px; line-height: 1;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 34px; height: 34px; border-radius: 50%;
+    padding: 0;
+    border: 1px solid rgba(246, 227, 197, 0.28);
+    background: rgba(24, 10, 14, 0.4);
+    color: rgba(246, 227, 197, 0.78);
     display: grid; place-items: center;
     cursor: pointer;
-    backdrop-filter: blur(6px);
-    transition: transform .2s ease, box-shadow .3s ease, opacity .4s ease;
-    opacity: .92;
+    backdrop-filter: blur(4px);
+    opacity: 0.55;
+    transition: opacity .25s ease, transform .2s ease;
   }
-  .sound:active { transform: scale(0.94); }
-  .sound.hint {
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(246, 227, 197, 0.35); }
-    50%      { box-shadow: 0 0 0 12px rgba(246, 227, 197, 0); }
-  }
+  .sound:hover, .sound:focus-visible { opacity: 1; }
+  .sound:active { transform: scale(0.93); }
+  .sound svg { width: 15px; height: 15px; display: block; }
   @media (prefers-reduced-motion: reduce) {
     .name { animation: none; }
-    .sound.hint { animation: none; }
   }
 </style>
 </head>
@@ -97,54 +111,97 @@
   <div class="stage">
     <video id="bouquet" src="bouquet.mp4" autoplay muted loop playsinline preload="auto"
            disablepictureinpicture disableremoteplayback></video>
-    <h1 class="name">Nora</h1>
+    <div class="namewrap">
+      <h1 class="name">Nora</h1>
+    </div>
   </div>
 
   <audio id="track" src="music.m4a" loop preload="auto"></audio>
-  <button class="sound hint" id="soundBtn" type="button" aria-label="Play music">&#9834;</button>
+  <button class="sound" id="soundBtn" type="button" aria-label="Mute music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path id="spk" d="M4 9v6h4l5 4V5L8 9H4z"/>
+      <g id="waves">
+        <path d="M16 8.5a4.5 4.5 0 0 1 0 7" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+        <path d="M18.6 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      </g>
+      <path id="mute" d="M17 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" style="display:none"/>
+    </svg>
+  </button>
 
 <script>
+(function () {
   var video = document.getElementById('bouquet');
   var track = document.getElementById('track');
   var btn   = document.getElementById('soundBtn');
-  var playing = false;
+  var waves = document.getElementById('waves');
+  var muteX = document.getElementById('mute');
+
+  var unlocked = false;   // user has touched the page
+  var audible  = false;   // music is actually audible right now
 
   function paint() {
-    btn.innerHTML = playing ? '&#10074;&#10074;' : '&#9834;';
-    btn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
-    btn.classList.toggle('hint', !playing);
+    var muted = track.muted || !audible;
+    waves.style.display = muted ? 'none' : '';
+    muteX.style.display = muted ? '' : 'none';
+    btn.setAttribute('aria-label', muted ? 'Unmute music' : 'Mute music');
+    btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
   }
 
-  function playMusic() {
+  function attempt(withSound) {
+    track.muted = !withSound;
     var p = track.play();
     if (p && p.then) {
-      p.then(function () { playing = true; paint(); })
-       .catch(function () { playing = false; paint(); });
+      p.then(function () { audible = withSound; paint(); })
+       .catch(function () {
+          if (withSound) { attempt(false); }   // blocked: go muted, unmute on first touch
+          else { audible = false; paint(); }
+       });
     } else {
-      playing = true; paint();
+      audible = withSound; paint();
     }
   }
 
-  btn.addEventListener('click', function () {
-    if (playing) { track.pause(); playing = false; paint(); }
-    else { playMusic(); }
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    track.muted = false;
+    var p = track.play();
+    if (p && p.then) {
+      p.then(function () { audible = true; paint(); })
+       .catch(function () { audible = !track.muted; paint(); });
+    } else { audible = true; paint(); }
+  }
+
+  ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (ev) {
+    window.addEventListener(ev, unlock, { passive: true });
   });
 
-  // keep the bouquet moving even if the browser pauses it
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!audible || track.muted) {
+      track.muted = false;
+      var p = track.play();
+      if (p && p.then) p.then(function () { audible = true; paint(); }).catch(function () { paint(); });
+      else { audible = true; paint(); }
+    } else {
+      track.muted = true;
+      audible = false;
+      paint();
+    }
+  });
+
   video.addEventListener('pause', function () {
     if (!document.hidden) { var r = video.play(); if (r && r.catch) r.catch(function () {}); }
   });
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) {
-      var r = video.play(); if (r && r.catch) r.catch(function () {});
-      if (playing) { var q = track.play(); if (q && q.catch) q.catch(function () {}); }
-    }
+    if (document.hidden) return;
+    var r = video.play(); if (r && r.catch) r.catch(function () {});
+    if (audible) { var q = track.play(); if (q && q.catch) q.catch(function () {}); }
   });
 
-  // try to start the music straight away; if the browser refuses, the button stays as the hint
-  playMusic();
-
   paint();
+  attempt(true);   // autoplay with sound if the browser allows it
+})();
 </script>
 </body>
 </html>
