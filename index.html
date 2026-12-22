@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Nora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #000; overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: clamp(6px, 2.2vh, 26px);
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .stage {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: clamp(4px, 1.6vh, 18px);
+    width: 100%;
+  }
+  video {
+    display: block;
+    height: auto;
+    width: min(100vw, calc(78dvh * 9 / 16));
+    max-height: 78dvh;
+    background: #000;
+    outline: none;
+  }
+  .name {
+    font-family: 'Great Vibes', 'Segoe Script', cursive;
+    font-size: clamp(46px, 17vw, 132px);
+    line-height: 1.15;
+    padding: 0 0.22em 0.12em;
+    margin: 0;
+    font-weight: 400;
+    background: linear-gradient(100deg,
+      #6d1b2c 0%, #e8b9a2 14%, #fff8ec 28%, #f2b8c6 42%,
+      #fff3d6 56%, #d8a0ac 70%, #8a2338 84%, #f4d9bb 100%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    filter:
+      drop-shadow(0 0 6px rgba(255, 226, 210, 0.55))
+      drop-shadow(0 0 18px rgba(232, 150, 170, 0.45))
+      drop-shadow(0 0 42px rgba(150, 30, 60, 0.5));
+    animation: shimmer 7s linear infinite;
+  }
+  @keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to   { background-position: 240% 50%; }
+  }
+  .name::after {
+    content: "";
+    position: absolute;
+  }
+  .sound {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(246, 227, 197, 0.45);
+    background: rgba(20, 8, 12, 0.55);
+    color: #f6e3c5;
+    font-size: 19px; line-height: 1;
+    display: grid; place-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: transform .2s ease, box-shadow .3s ease, opacity .4s ease;
+    opacity: .92;
+  }
+  .sound:active { transform: scale(0.94); }
+  .sound.hint {
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(246, 227, 197, 0.35); }
+    50%      { box-shadow: 0 0 0 12px rgba(246, 227, 197, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .name { animation: none; }
+    .sound.hint { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="bouquet" src="bouquet.mp4" autoplay muted loop playsinline preload="auto"
+           disablepictureinpicture disableremoteplayback></video>
+    <h1 class="name">Nora</h1>
+  </div>
+
+  <audio id="track" src="music.m4a" loop preload="auto"></audio>
+  <button class="sound hint" id="soundBtn" type="button" aria-label="Play music">&#9834;</button>
+
+<script>
+  var video = document.getElementById('bouquet');
+  var track = document.getElementById('track');
+  var btn   = document.getElementById('soundBtn');
+  var playing = false;
+
+  function paint() {
+    btn.innerHTML = playing ? '&#10074;&#10074;' : '&#9834;';
+    btn.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+    btn.classList.toggle('hint', !playing);
+  }
+
+  function playMusic() {
+    var p = track.play();
+    if (p && p.then) {
+      p.then(function () { playing = true; paint(); })
+       .catch(function () { playing = false; paint(); });
+    } else {
+      playing = true; paint();
+    }
+  }
+
+  btn.addEventListener('click', function () {
+    if (playing) { track.pause(); playing = false; paint(); }
+    else { playMusic(); }
+  });
+
+  // keep the bouquet moving even if the browser pauses it
+  video.addEventListener('pause', function () {
+    if (!document.hidden) { var r = video.play(); if (r && r.catch) r.catch(function () {}); }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      var r = video.play(); if (r && r.catch) r.catch(function () {});
+      if (playing) { var q = track.play(); if (q && q.catch) q.catch(function () {}); }
+    }
+  });
+
+  // try to start the music straight away; if the browser refuses, the button stays as the hint
+  playMusic();
+
+  paint();
+</script>
+</body>
+</html>
